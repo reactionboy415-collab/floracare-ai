@@ -30,21 +30,121 @@ function checkLimit(ip) {
   return { ok: true, remaining: MAX_PER_DAY - rec.count };
 }
 
-function buildFallbackReport(symptoms, note) {
-  const list = symptoms.length ? symptoms : ["General stress"];
-  return `Plant Name: Unspecified Garden / Houseplant
-Health Status: Needs Attention (${list.join(", ")})
-Severity: Medium
-Visible Symptoms: Reported ${list.join(", ")}${note ? ` — "${note}"` : ""}.
-Organic Treatment & Home Remedies:
-1. Isolate the plant briefly if pests or fungal spots are visible.
-2. Trim dead or heavily affected leaves with clean scissors.
-3. Spray a mild neem oil solution (5 ml neem oil + 2 drops mild liquid soap in 1 L water) in the evening.
-4. Check soil drainage and avoid letting roots sit in standing water.
-Care Schedule:
-- Watering: Water only when the top 2–3 cm of soil feels dry.
-- Sunlight: Bright indirect light (avoid harsh midday sun during recovery).
-- Soil: Well-draining potting mix with compost or perlite.`;
+function extractPlantName(text) {
+  const plants = [
+    "tomato", "potato", "rose", "chili", "pepper", "brinjal", "eggplant",
+    "mint", "basil", "tulsi", "money plant", "pothos", "monstera", "aloe",
+    "hibiscus", "marigold", "mango", "lemon", "citrus", "banana", "cucumber",
+    "squash", "pumpkin", "grape", "strawberry", "spinach", "lettuce", "fern"
+  ];
+  const lower = text.toLowerCase();
+  for (const p of plants) {
+    if (lower.includes(p)) {
+      return p.charAt(0).toUpperCase() + p.slice(1) + " Plant";
+    }
+  }
+  return "Garden / Foliage Plant";
+}
+
+function buildStructuredDiagnosis(rawText, userSymptoms = [], note = "") {
+  const combined = `${rawText} ${userSymptoms.join(" ")} ${note}`.toLowerCase();
+  const plantName = extractPlantName(combined);
+
+  const hasYellow = /yellow|mottl|chloros|pale/.test(combined);
+  const hasSpots = /dark spot|brown spot|black spot|speckle|blight|lesion/.test(combined);
+  const hasEdges = /dry brown|crispy|burnt|scorch|damaged edge|curled/.test(combined);
+  const hasHoles = /hole|chew|eaten|bug|pest|aphid|mite|caterpillar/.test(combined);
+  const hasPowder = /white powder|mildew|fuzzy|mold/.test(combined);
+  const hasWilt = /wilt|droop|limp|sag/.test(combined);
+
+  let condition = "Healthy / Mild Environmental Stress";
+  let severity = "Low";
+  const detected = [];
+  const remedies = [];
+
+  if (hasSpots && hasYellow) {
+    condition = "Likely Early Blight or Septoria Leaf Spot (Fungal Infection)";
+    severity = hasEdges || hasHoles ? "High" : "Medium";
+    detected.push("Yellowing/mottled tissue with dark speckles or spots");
+    remedies.push(
+      "Prune heavily spotted or yellowing lower leaves immediately using disinfected scissors.",
+      "Do not compost infected leaves — bag and discard them to stop fungal spores.",
+      "Spray organic neem oil (5 ml neem oil + 2 drops mild liquid soap in 1 L water) every 5–7 days in the evening.",
+      "Avoid wetting foliage when watering; water strictly at the base of the soil."
+    );
+  } else if (hasPowder) {
+    condition = "Powdery Mildew (Fungal)";
+    severity = "Medium";
+    detected.push("White powdery coating on leaf surfaces");
+    remedies.push(
+      "Improve airflow around the plant by trimming overcrowded inner leaves.",
+      "Spray a baking soda solution (1 tsp baking soda + 2 drops mild soap in 1 L water) once a week.",
+      "Move the plant to brighter morning sun with lower ambient humidity."
+    );
+  } else if (hasHoles) {
+    condition = "Insect / Pest Damage (Leaf-chewing pests or mites)";
+    severity = "Medium";
+    detected.push("Visible holes or chewed margins on leaf blades");
+    remedies.push(
+      "Inspect the underside of leaves for caterpillars, aphids, or beetles.",
+      "Rinse foliage gently with a stream of water to dislodge small pests.",
+      "Apply neem oil spray every 5 days until new leaves emerge undamaged."
+    );
+  } else if (hasYellow && hasWilt) {
+    condition = "Overwatering / Possible Root Stress";
+    severity = "Medium";
+    detected.push("Yellowing paired with drooping or wilting stems");
+    remedies.push(
+      "Pause watering until the top 3–4 cm of soil is completely dry.",
+      "Check pot drainage holes and empty any standing water in the saucer.",
+      "Loosen compacted topsoil gently to restore oxygen to the roots."
+    );
+  } else if (hasYellow) {
+    condition = "Nutrient Deficiency (Nitrogen/Iron Chlorosis) or Mild Stress";
+    severity = "Low–Medium";
+    detected.push("Irregular yellowing or pale mottling across leaflets");
+    remedies.push(
+      "Feed with a balanced organic compost tea or diluted vermicompost extract.",
+      "Check soil pH and avoid overwatering, which blocks nutrient uptake."
+    );
+  } else {
+    remedies.push(
+      "Continue regular visual inspection of both upper and lower leaf surfaces.",
+      "Maintain consistent watering and airflow around the canopy."
+    );
+  }
+
+  if (hasHoles && !detected.some((d) => d.includes("holes"))) {
+    detected.push("Scattered holes indicating secondary pest feeding");
+    remedies.push("Check leaf undersides and apply neem oil spray to deter insects.");
+  }
+  if (hasEdges) {
+    detected.push("Dry brown or damaged leaf edges (fungal progression or heat stress)");
+  }
+
+  const visionSummary = rawText
+    ? rawText.split(/\n+/).map((s) => s.trim()).filter(Boolean)[0]
+    : `User reported: ${userSymptoms.join(", ") || note}`;
+
+  return [
+    `Plant Name: ${plantName}`,
+    `Health Status: ${condition}`,
+    `Severity: ${severity}`,
+    ``,
+    `Visible Symptoms:`,
+    ...(detected.length ? detected.map((d) => `- ${d}`) : [`- ${visionSummary}`]),
+    ``,
+    `Organic Treatment & Home Remedies:`,
+    ...remedies.map((r, i) => `${i + 1}. ${r}`),
+    ``,
+    `Care Schedule:`,
+    `- Watering: Water at the root zone only when the top 2–3 cm of soil feels dry.`,
+    `- Sunlight: Bright indirect light or gentle morning sun (avoid harsh midday heat during recovery).`,
+    `- Soil: Well-draining potting mix enriched with compost; ensure good airflow between leaves.`,
+    ``,
+    `Visual Observation (Raw Scan):`,
+    visionSummary
+  ].join("\n");
 }
 
 export default async function handler(req, res) {
@@ -76,9 +176,11 @@ export default async function handler(req, res) {
     }
 
     const startedAt = Date.now();
+    const cleanSymptoms = Array.isArray(symptoms) ? symptoms : [];
+    const cleanNote = String(note).slice(0, 300);
 
     if (!image) {
-      const report = buildFallbackReport(Array.isArray(symptoms) ? symptoms : [], String(note).slice(0, 300));
+      const report = buildStructuredDiagnosis("", cleanSymptoms, cleanNote);
       return res.status(200).json({
         ok: true,
         mode: "symptom-engine",
@@ -99,7 +201,7 @@ export default async function handler(req, res) {
 
     const targetUrl = process.env.VISION_API_URL;
     if (!targetUrl) {
-      const report = buildFallbackReport(Array.isArray(symptoms) ? symptoms : [], String(note).slice(0, 300));
+      const report = buildStructuredDiagnosis("", cleanSymptoms, cleanNote);
       return res.status(200).json({
         ok: true,
         mode: "demo-fallback",
@@ -107,16 +209,6 @@ export default async function handler(req, res) {
         meta: { ms: Date.now() - startedAt, remaining: limit.remaining, scanId: crypto.randomUUID() }
       });
     }
-
-    const prompt = `You are FloraCare AI, an expert botanist and plant pathologist.
-Analyze this plant or leaf image carefully${symptoms.length ? ` along with user-reported symptoms: ${symptoms.join(", ")}` : ""}${note ? `. Extra note: ${note}` : ""}.
-Respond clearly with these exact headings:
-Plant Name:
-Health Status:
-Severity: (Low / Medium / High)
-Visible Symptoms:
-Organic Treatment & Home Remedies:
-Care Schedule: (Watering, Sunlight, Soil)`;
 
     const upstream = await fetch(targetUrl, {
       method: "POST",
@@ -129,7 +221,7 @@ Care Schedule: (Watering, Sunlight, Soil)`;
       body: JSON.stringify({
         base64Url: image,
         instruction: "detail",
-        prompt,
+        prompt: "",
         language: "en"
       })
     });
@@ -142,16 +234,18 @@ Care Schedule: (Watering, Sunlight, Soil)`;
     }
 
     const data = await upstream.json();
-    const report =
+    const rawVisionText =
       data?.prompt ||
       data?.description ||
       data?.result ||
       data?.text ||
-      (typeof data === "string" ? data : JSON.stringify(data, null, 2));
+      (typeof data === "string" ? data : "");
+
+    const report = buildStructuredDiagnosis(rawVisionText, cleanSymptoms, cleanNote);
 
     return res.status(200).json({
       ok: true,
-      mode: "vision-ai",
+      mode: "vision-ai + pathology-engine",
       report,
       meta: {
         ms: Date.now() - startedAt,
