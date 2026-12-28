@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FloraCare AI — Plant Health & Disease Doctor</title>
+  <meta name="description" content="Upload a leaf photo or select symptoms to diagnose plant diseases, get organic remedies, and track watering schedules with FloraCare AI." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="dark"] {
+      --bg: #070d0a;
+      --surface: rgba(13, 24, 18, 0.88);
+      --surface-2: rgba(255, 255, 255, 0.045);
+      --border: rgba(134, 239, 172, 0.14);
+      --border-strong: rgba(74, 222, 128, 0.55);
+      --text: #f0fdf4;
+      --muted: #86a394;
+      --accent: #4ade80;
+      --accent-2: #a3e635;
+      --btn-bg: #4ade80;
+      --btn-text: #052e16;
+      --warn: #facc15;
+      --fail: #f87171;
+      --code-bg: #040906;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f7f2;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-2: rgba(20, 83, 45, 0.05);
+      --border: rgba(20, 83, 45, 0.14);
+      --border-strong: rgba(21, 128, 61, 0.45);
+      --text: #0c1f14;
+      --muted: #4b6355;
+      --accent: #15803d;
+      --accent-2: #4d7c0f;
+      --btn-bg: #14532d;
+      --btn-text: #ffffff;
+      --code-bg: #0f1f16;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; max-width: 100vw; overflow-x: hidden; scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.55;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .glow {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    [data-theme="dark"] .glow::before {
+      content: ""; position: absolute; top: -18%; left: 50%; transform: translateX(-50%);
+      width: 900px; height: 520px; max-width: 140vw;
+      background: radial-gradient(ellipse, rgba(74, 222, 128, 0.16) 0%, rgba(163, 230, 53, 0.06) 45%, transparent 72%);
+      filter: blur(46px);
+    }
+
+    .wrap {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 1120px; margin: 0 auto;
+      padding: 16px 14px 64px;
+    }
+
+    header {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      backdrop-filter: blur(14px); position: sticky; top: 12px; z-index: 40;
+      margin-bottom: 32px;
+    }
+    .brand {
+      display: flex; align-items: center; gap: 8px;
+      text-decoration: none; color: var(--text);
+      font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.02rem;
+    }
+    .nav-links { display: flex; gap: 18px; align-items: center; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; }
+    .pill {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+      white-space: nowrap;
+    }
+    .pill strong { color: var(--text); }
+    .theme-btn {
+      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
+      background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 0.9rem;
+    }
+    @media (max-width: 720px) {
+      .nav-links { display: none; }
+      header { border-radius: 16px; margin-bottom: 22px; }
+    }
+
+    .hero { text-align: center; padding: 14px 8px 26px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
+      color: var(--accent); font-weight: 600;
+    }
+    .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
+    .hero h1 {
+      font-family: "Syne", "Space Grotesk", sans-serif;
+      font-size: clamp(2.1rem, 6.8vw, 4.9rem);
+      line-height: 0.96; letter-spacing: -0.04em; text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--text); opacity: 0.72; }
+    .hero p { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 0.96rem; }
+
+    .grid-main {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px;
+      margin-bottom: 34px;
+    }
+    @media (max-width: 860px) { .grid-main { grid-template-columns: minmax(0, 1fr); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 22px; backdrop-filter: blur(12px);
+    }
+    .card h2 {
+      font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; margin-bottom: 6px;
+    }
+    .muted { color: var(--muted); font-size: 0.86rem; }
+
+    .dropzone {
+      margin-top: 14px; border: 1.5px dashed var(--border-strong);
+      border-radius: 16px; padding: 24px 16px; text-align: center;
+      background: var(--surface-2); cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease;
+    }
+    .dropzone:hover { transform: translateY(-1px); }
+    .dropzone img {
+      max-width: 100%; max-height: 220px; border-radius: 12px; display: none; margin: 0 auto 10px;
+      object-fit: cover; border: 1px solid var(--border);
+    }
+    .drop-hint { font-size: 0.88rem; color: var(--muted); }
+    .drop-hint strong { color: var(--text); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .chip {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; user-select: none; transition: all 0.15s ease;
+    }
+    .chip.active {
+      background: var(--accent); color: var(--btn-text); border-color: var(--accent); font-weight: 600;
+    }
+
+    textarea {
+      width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      font-family: inherit; font-size: 0.9rem; resize: vertical; min-height: 70px; outline: none;
+    }
+    textarea:focus { border-color: var(--border-strong); }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .btn {
+      background: var(--btn-bg); color: var(--btn-text);
+      border: none; border-radius: 999px; padding: 12px 22px;
+      font-weight: 700; font-size: 0.9rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: opacity 0.15s ease, transform 0.12s ease;
+    }
+    .btn:hover { opacity: 0.92; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-ghost {
+      background: transparent; color: var(--text); border: 1px solid var(--border);
+    }
+
+    .result-box {
+      margin-top: 14px; background: var(--code-bg); color: #dcfce7;
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      font-size: 0.87rem; white-space: pre-wrap; line-height: 1.65;
+      min-height: 180px; max-height: 440px; overflow-y: auto;
+    }
+    .status-line {
+      margin-top: 10px; font-size: 0.8rem; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    }
+
+    .garden-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .garden-item {
+      padding: 12px 14px; border-radius: 14px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .garden-item strong { display: block; font-size: 0.9rem; }
+    .garden-item span { font-size: 0.78rem; color: var(--muted); }
+
+    .bento-3 {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 34px;
+    }
+    @media (max-width: 780px) { .bento-3 { grid-template-columns: minmax(0, 1fr); } }
+    .bento-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; padding: 20px;
+    }
+    .bento-num { font-family: "Space Grotesk", sans-serif; font-size: 0.74rem; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 8px; }
+    .bento-card h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; margin-bottom: 6px; }
+    .bento-card p { font-size: 0.86rem; color: var(--muted); }
+
+    footer {
+      margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+      font-size: 0.82rem; color: var(--muted);
+    }
+    footer a { color: var(--text); text-decoration: none; opacity: 0.85; }
+    footer a:hover { opacity: 1; text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <main class="wrap">
+    <header>
+      <a href="/" class="brand">🌿 FloraCare AI</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#diagnose">Diagnose</a>
+        <a href="#garden">My Garden</a>
+        <a href="#how">How It Works</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="pill">Scans left: <strong id="quotaVal">10</strong></div>
+        <button class="theme-btn" type="button" id="themeBtn" title="Switch Theme">◐</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="dot"></span> CrackleHacks 2026 • Plant Health AI</div>
+      <h1>DIAGNOSE FAST<br /><span class="outline">GROW HEALTHIER</span></h1>
+      <p>Upload a leaf photo or tap symptoms to identify plant diseases, get organic home remedies, and track watering schedules—with zero login required.</p>
+    </section>
+
+    <section id="diagnose" class="grid-main">
+      <div class="card">
+        <h2>Leaf Scanner &amp; Symptom Check</h2>
+        <p class="muted">Upload a clear photo of the leaf (JPEG, PNG, WEBP) or select visible symptoms below.</p>
+
+        <div class="dropzone" id="dropzone">
+          <img id="previewImg" alt="Leaf preview" />
+          <div id="dropText" class="drop-hint">
+            <strong>Click to upload</strong> or drag &amp; drop a leaf photo<br />
+            <span>Supports camera capture on mobile</span>
+          </div>
+          <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden />
+        </div>
+
+        <div class="muted" style="margin-top:14px;">Quick symptoms (optional):</div>
+        <div class="chips" id="symptomChips">
+          <button type="button" class="chip" data-s="Yellowing leaves">Yellowing leaves</button>
+          <button type="button" class="chip" data-s="Brown spots">Brown spots</button>
+          <button type="button" class="chip" data-s="Wilting / drooping">Wilting / drooping</button>
+          <button type="button" class="chip" data-s="White powder">White powder</button>
+          <button type="button" class="chip" data-s="Curled edges">Curled edges</button>
+          <button type="button" class="chip" data-s="Tiny pests / bugs">Tiny pests / bugs</button>
+        </div>
+
+        <textarea id="noteInput" placeholder="Optional note (e.g. indoor rose plant, watered every 2 days)..."></textarea>
+
+        <div class="btn-row">
+          <button type="button" class="btn" id="scanBtn">Analyze Plant →</button>
+          <button type="button" class="btn btn-ghost" id="clearBtn">Clear</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Diagnosis &amp; Care Plan</h2>
+        <p class="muted">Structured botanical report with organic remedies and care schedule.</p>
+        <div class="result-box" id="resultBox">Upload a leaf photo or select symptoms, then click "Analyze Plant" to see your diagnosis here.</div>
+        <div class="status-line">
+          <span id="statusText">Ready</span>
+          <span id="latencyText"></span>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-ghost" id="copyBtn" disabled>Copy Report</button>
+          <button type="button" class="btn btn-ghost" id="saveBtn" disabled>+ Save to My Garden</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="garden" class="card" style="margin-bottom:32px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h2>My Garden Tracker</h2>
+          <p class="muted">Saved locally in your browser so you never miss a watering or recovery check.</p>
+        </div>
+        <button type="button" class="btn btn-ghost" id="clearGardenBtn">Clear History</button>
+      </div>
+      <div class="garden-list" id="gardenList"></div>
+    </section>
+
+    <section id="how">
+      <h2 style="font-family:'Syne','Space Grotesk',sans-serif;font-size:clamp(1.4rem,3vw,2rem);margin-bottom:6px;">How FloraCare AI Works</h2>
+      <div class="bento-3">
+        <div class="bento-card">
+          <div class="bento-num">01 / CAPTURE</div>
+          <h3>Photo or Symptoms</h3>
+          <p>Snap a leaf directly from your phone camera or tap quick symptoms when offline or without a photo.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-num">02 / DIAGNOSE</div>
+          <h3>Server-Side Vision Proxy</h3>
+          <p>Validates image format and size, enforces rate limits, and returns a structured plant health report securely.</p>
+        </div>
+        <div class="bento-card">
+          <div class="bento-num">03 / TRACK</div>
+          <h3>Organic Care &amp; Garden Log</h3>
+          <p>Get step-by-step eco-friendly remedies and save every checkup privately in your local My Garden tracker.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>&copy; 2026 <strong>FloraCare AI</strong> — Built for CrackleHacks.</div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;">
+        <a href="https://chiragrathi.is-a.dev" target="_blank" rel="noopener">Chirag Rathi</a>
+        <a href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:developer9301@gmail.com">Contact</a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const themeBtn = document.getElementById("themeBtn");
+    const savedTheme = localStorage.getItem("fc_theme") || "dark";
+    document.documentElement.dataset.theme = savedTheme;
+    themeBtn.onclick = () => {
+      const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      document.documentElement.dataset.theme = next;
+      localStorage.setItem("fc_theme", next);
+    };
+
+    const dropzone = document.getElementById("dropzone");
+    const fileInput = document.getElementById("fileInput");
+    const previewImg = document.getElementById("previewImg");
+    const dropText = document.getElementById("dropText");
+    const scanBtn = document.getElementById("scanBtn");
+    const clearBtn = document.getElementById("clearBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const saveBtn = document.getElementById("saveBtn");
+    const resultBox = document.getElementById("resultBox");
+    const statusText = document.getElementById("statusText");
+    const latencyText = document.getElementById("latencyText");
+    const quotaVal = document.getElementById("quotaVal");
+    const noteInput = document.getElementById("noteInput");
+    const gardenList = document.getElementById("gardenList");
+    const clearGardenBtn = document.getElementById("clearGardenBtn");
+
+    let currentImage = null;
+    let lastReport = "";
+    const selectedSymptoms = new Set();
+
+    document.querySelectorAll("#symptomChips .chip").forEach((chip) => {
+      chip.onclick = () => {
+        const s = chip.dataset.s;
+        if (selectedSymptoms.has(s)) {
+          selectedSymptoms.delete(s);
+          chip.classList.remove("active");
+        } else {
+          selectedSymptoms.add(s);
+          chip.classList.add("active");
+        }
+      };
+    });
+
+    function loadFile(file) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        currentImage = e.target.result;
+        previewImg.src = currentImage;
+        previewImg.style.display = "block";
+        dropText.innerHTML = `<strong>${file.name}</strong> • Click to change`;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    dropzone.onclick = () => fileInput.click();
+    fileInput.onchange = (e) => loadFile(e.target.files[0]);
+    dropzone.ondragover = (e) => { e.preventDefault(); dropzone.style.borderColor = "var(--accent)"; };
+    dropzone.ondragleave = () => { dropzone.style.borderColor = "var(--border-strong)"; };
+    dropzone.ondrop = (e) => {
+      e.preventDefault();
+      dropzone.style.borderColor = "var(--border-strong)";
+      loadFile(e.dataTransfer.files[0]);
+    };
+
+    clearBtn.onclick = () => {
+      currentImage = null;
+      fileInput.value = "";
+      previewImg.style.display = "none";
+      previewImg.src = "";
+      dropText.innerHTML = "<strong>Click to upload</strong> or drag &amp; drop a leaf photo<br /><span>Supports camera capture on mobile</span>";
+      selectedSymptoms.clear();
+      document.querySelectorAll("#symptomChips .chip").forEach((c) => c.classList.remove("active"));
+      noteInput.value = "";
+      statusText.textContent = "Cleared";
+      latencyText.textContent = "";
+    };
+
+    async function fetchQuota() {
+      try {
+        const r = await fetch("/api/diagnose");
+        const d = await r.json();
+        if (d.ok) quotaVal.textContent = d.remaining;
+      } catch {}
+    }
+
+    scanBtn.onclick = async () => {
+      if (!currentImage && selectedSymptoms.size === 0 && !noteInput.value.trim()) {
+        statusText.textContent = "Please upload a leaf photo or select at least one symptom.";
+        return;
+      }
+      scanBtn.disabled = true;
+      scanBtn.textContent = "Analyzing...";
+      statusText.textContent = "Running botanical diagnosis...";
+      latencyText.textContent = "";
+      copyBtn.disabled = true;
+      saveBtn.disabled = true;
+
+      try {
+        const res = await fetch("/api/diagnose", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            image: currentImage,
+            symptoms: Array.from(selectedSymptoms),
+            note: noteInput.value.trim()
+          })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || "Diagnosis failed.");
+        }
+        lastReport = data.report;
+        resultBox.textContent = data.report;
+        statusText.textContent = `Done (${data.mode})`;
+        latencyText.textContent = `${data.meta.ms} ms`;
+        if (typeof data.meta.remaining === "number") quotaVal.textContent = data.meta.remaining;
+        copyBtn.disabled = false;
+        saveBtn.disabled = false;
+      } catch (err) {
+        statusText.textContent = err.message;
+      } finally {
+        scanBtn.disabled = false;
+        scanBtn.textContent = "Analyze Plant →";
+      }
+    };
+
+    copyBtn.onclick = async () => {
+      if (!lastReport) return;
+      await navigator.clipboard.writeText(lastReport);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy Report"), 1400);
+    };
+
+    function renderGarden() {
+      const items = JSON.parse(localStorage.getItem("fc_garden") || "[]");
+      if (!items.length) {
+        gardenList.innerHTML = '<div class="muted">No saved plant checkups yet. Run a scan and click "Save to My Garden".</div>';
+        return;
+      }
+      gardenList.innerHTML = items.map((it) => `
+        <div class="garden-item">
+          <div>
+            <strong>${it.title}</strong>
+            <span>${it.date} • ${it.summary}</span>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    saveBtn.onclick = () => {
+      if (!lastReport) return;
+      const items = JSON.parse(localStorage.getItem("fc_garden") || "[]");
+      const firstLine = lastReport.split("\n")[0].replace(/^Plant Name:\s*/i, "").trim() || "Garden Plant";
+      const secondLine = (lastReport.split("\n")[1] || "Checkup saved").trim().slice(0, 70);
+      items.unshift({
+        title: firstLine,
+        summary: secondLine,
+        date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })
+      });
+      localStorage.setItem("fc_garden", JSON.stringify(items.slice(0, 12)));
+      renderGarden();
+      saveBtn.textContent = "Saved!";
+      setTimeout(() => (saveBtn.textContent = "+ Save to My Garden"), 1400);
+    };
+
+    clearGardenBtn.onclick = () => {
+      localStorage.removeItem("fc_garden");
+      renderGarden();
+    };
+
+    fetchQuota();
+    renderGarden();
+  </script>
+</body>
+</html>
