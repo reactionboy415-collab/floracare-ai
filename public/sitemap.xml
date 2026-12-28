@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://floracare-ai-alpha.vercel.app/</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+
+    <image:image>
+      <image:loc>https://floracare-ai-alpha.vercel.app/test/tomato-blight.jpg</image:loc>
+      <image:title>Tomato Leaf Early Blight Sample</image:title>
+      <image:caption>Close-up of a tomato leaf with mottled yellowing, dark spots, and damaged edges diagnosed by FloraCare AI.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://floracare-ai-alpha.vercel.app/test/rose-mildew.jpg</image:loc>
+      <image:title>Rose Powdery Mildew Leaf Sample</image:title>
+      <image:caption>Garden plant leaf showing white powdery mildew fungal coating for AI diagnostic testing.</image:caption>
+    </image:image>
+
+    <image:image>
+      <image:loc>https://floracare-ai-alpha.vercel.app/test/money-plant-yellow.jpg</image:loc>
+      <image:title>Yellowing Chlorosis Leaf Sample</image:title>
+      <image:caption>Indoor foliage leaf displaying yellowing chlorosis and mild stress symptoms for AI plant care testing.</image:caption>
+    </image:image>
+  </url>
+</urlset>
