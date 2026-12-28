@@ -3,8 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FloraCare AI — Plant Health & Disease Doctor</title>
-  <meta name="description" content="Upload a leaf photo or select symptoms to diagnose plant diseases, get organic remedies, and track watering schedules with FloraCare AI." />
+  <title>FloraCare AI — Free Plant Disease Doctor & Leaf Scanner</title>
+  <meta name="description" content="Upload a leaf photo or try 3 real sample plant images to diagnose tomato blight, powdery mildew, and yellowing leaves with organic remedies. Built by Chirag Rathi for CrackleHacks 2026." />
+  <meta name="keywords" content="plant disease identifier, AI plant doctor, tomato leaf blight scanner, powdery mildew treatment, organic plant remedies, FloraCare AI, CrackleHacks 2026" />
+  <meta name="author" content="Chirag Rathi" />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <link rel="canonical" href="https://floracare-ai.vercel.app/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FloraCare AI — Free Plant Disease Doctor & Leaf Scanner" />
+  <meta property="og:description" content="Diagnose plant diseases from a leaf photo or test 3 sample leaf images instantly. Get severity ratings, organic home remedies, and watering schedules." />
+  <meta property="og:image" content="https://floracare-ai.vercel.app/test/tomato-blight.jpg" />
+  <meta property="og:image:alt" content="Tomato leaf showing yellowing and dark spots diagnosed by FloraCare AI" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FloraCare AI — Plant Health & Disease Doctor" />
+  <meta name="twitter:description" content="Instant AI leaf diagnosis, organic remedies, and local garden tracking." />
+  <meta name="twitter:image" content="https://floracare-ai.vercel.app/test/tomato-blight.jpg" />
+
+  <!-- Structured Data: SEO, AEO, GEO & EEAT -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "FloraCare AI",
+        "url": "https://floracare-ai.vercel.app/",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "description": "An AI-powered plant health and disease diagnostic web application that analyzes leaf photos and symptoms to provide structured pathology reports, organic remedies, and care schedules.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Chirag Rathi",
+          "url": "https://chiragrathi.is-a.dev",
+          "email": "developer9301@gmail.com",
+          "sameAs": [
+            "https://github.com/reactionboy415-collab"
+          ]
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does FloraCare AI diagnose plant diseases?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "FloraCare AI uses a two-stage pipeline: a server-side vision proxy analyzes the uploaded leaf image for species and visible symptoms, and a botanical pathology engine maps those signals to likely diseases, severity ratings, organic home remedies, and watering schedules."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I test FloraCare AI without uploading my own leaf photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. FloraCare AI includes three ready-to-test sample leaf images—tomato blight, powdery mildew, and yellowing foliage—so judges and visitors can run a live diagnosis in one click."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Are the recommended plant treatments eco-friendly?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. All default treatment plans focus on organic, chemical-free home remedies such as pruning infected foliage, diluted neem oil spray, baking soda washes, and proper root-zone watering."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "ImageObject",
+        "name": "Tomato Leaf Early Blight Sample",
+        "contentUrl": "https://floracare-ai.vercel.app/test/tomato-blight.jpg",
+        "caption": "Close-up of a tomato leaf with mottled yellowing, dark spots, and damaged edges used for FloraCare AI disease diagnosis testing.",
+        "description": "Sample test image showing typical early blight and Septoria leaf spot symptoms on tomato foliage.",
+        "creator": { "@type": "Person", "name": "Chirag Rathi" }
+      },
+      {
+        "@type": "ImageObject",
+        "name": "Rose Powdery Mildew Leaf Sample",
+        "contentUrl": "https://floracare-ai.vercel.app/test/rose-mildew.jpg",
+        "caption": "Garden plant leaf showing white powdery mildew fungal coating for AI diagnostic testing.",
+        "description": "Sample test image for detecting fungal powdery mildew and generating organic baking soda spray remedies.",
+        "creator": { "@type": "Person", "name": "Chirag Rathi" }
+      },
+      {
+        "@type": "ImageObject",
+        "name": "Yellowing Chlorosis Leaf Sample",
+        "contentUrl": "https://floracare-ai.vercel.app/test/money-plant-yellow.jpg",
+        "caption": "Indoor foliage leaf displaying yellowing chlorosis and mild stress symptoms for AI plant care testing.",
+        "description": "Sample test image for identifying overwatering stress or nutrient deficiency in houseplants.",
+        "creator": { "@type": "Person", "name": "Chirag Rathi" }
+      }
+    ]
+  }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
@@ -18,11 +120,8 @@
       --text: #f0fdf4;
       --muted: #86a394;
       --accent: #4ade80;
-      --accent-2: #a3e635;
       --btn-bg: #4ade80;
       --btn-text: #052e16;
-      --warn: #facc15;
-      --fail: #f87171;
       --code-bg: #040906;
     }
 
@@ -35,7 +134,6 @@
       --text: #0c1f14;
       --muted: #4b6355;
       --accent: #15803d;
-      --accent-2: #4d7c0f;
       --btn-bg: #14532d;
       --btn-text: #ffffff;
       --code-bg: #0f1f16;
@@ -52,9 +150,7 @@
       transition: background 0.25s ease, color 0.25s ease;
     }
 
-    .glow {
-      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
-    }
+    .glow { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
     [data-theme="dark"] .glow::before {
       content: ""; position: absolute; top: -18%; left: 50%; transform: translateX(-50%);
       width: 900px; height: 520px; max-width: 140vw;
@@ -62,11 +158,7 @@
       filter: blur(46px);
     }
 
-    .wrap {
-      position: relative; z-index: 1;
-      width: 100%; max-width: 1120px; margin: 0 auto;
-      padding: 16px 14px 64px;
-    }
+    .wrap { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 16px 14px 64px; }
 
     header {
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
@@ -75,145 +167,90 @@
       backdrop-filter: blur(14px); position: sticky; top: 12px; z-index: 40;
       margin-bottom: 32px;
     }
-    .brand {
-      display: flex; align-items: center; gap: 8px;
-      text-decoration: none; color: var(--text);
-      font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.02rem;
-    }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--text); font-family: "Space Grotesk", sans-serif; font-weight: 700; font-size: 1.02rem; }
     .nav-links { display: flex; gap: 18px; align-items: center; }
     .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.85rem; font-weight: 500; }
     .nav-links a:hover { color: var(--text); }
     .nav-actions { display: flex; align-items: center; gap: 8px; }
-    .pill {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
-      background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
-      white-space: nowrap;
-    }
+    .pill { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); white-space: nowrap; }
     .pill strong { color: var(--text); }
-    .theme-btn {
-      width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border);
-      background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 0.9rem;
-    }
-    @media (max-width: 720px) {
-      .nav-links { display: none; }
-      header { border-radius: 16px; margin-bottom: 22px; }
-    }
+    .theme-btn { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; font-size: 0.9rem; }
+    @media (max-width: 720px) { .nav-links { display: none; } header { border-radius: 16px; margin-bottom: 22px; } }
 
     .hero { text-align: center; padding: 14px 8px 26px; }
     .eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--accent); font-weight: 600;
+      display: inline-flex; align-items: center; gap: 8px; padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
+      background: var(--surface-2); border: 1px solid var(--border); font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); font-weight: 600;
     }
     .eyebrow .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
-    .hero h1 {
-      font-family: "Syne", "Space Grotesk", sans-serif;
-      font-size: clamp(2.1rem, 6.8vw, 4.9rem);
-      line-height: 0.96; letter-spacing: -0.04em; text-transform: uppercase;
-      margin-bottom: 14px;
-    }
+    .hero h1 { font-family: "Syne", "Space Grotesk", sans-serif; font-size: clamp(2.1rem, 6.8vw, 4.9rem); line-height: 0.96; letter-spacing: -0.04em; text-transform: uppercase; margin-bottom: 14px; }
     .hero h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--text); opacity: 0.72; }
-    .hero p { max-width: 600px; margin: 0 auto; color: var(--muted); font-size: 0.96rem; }
+    .hero p { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: 0.96rem; }
 
-    .grid-main {
-      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px;
-      margin-bottom: 34px;
-    }
+    .grid-main { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; margin-bottom: 26px; }
     @media (max-width: 860px) { .grid-main { grid-template-columns: minmax(0, 1fr); } }
 
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 22px; padding: 22px; backdrop-filter: blur(12px);
-    }
-    .card h2 {
-      font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; margin-bottom: 6px;
-    }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: 22px; backdrop-filter: blur(12px); }
+    .card h2 { font-family: "Space Grotesk", sans-serif; font-size: 1.15rem; margin-bottom: 6px; }
     .muted { color: var(--muted); font-size: 0.86rem; }
 
     .dropzone {
-      margin-top: 14px; border: 1.5px dashed var(--border-strong);
-      border-radius: 16px; padding: 24px 16px; text-align: center;
+      margin-top: 14px; border: 1.5px dashed var(--border-strong); border-radius: 16px; padding: 22px 16px; text-align: center;
       background: var(--surface-2); cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease;
     }
     .dropzone:hover { transform: translateY(-1px); }
-    .dropzone img {
-      max-width: 100%; max-height: 220px; border-radius: 12px; display: none; margin: 0 auto 10px;
-      object-fit: cover; border: 1px solid var(--border);
-    }
+    .dropzone img { max-width: 100%; max-height: 220px; border-radius: 12px; display: none; margin: 0 auto 10px; object-fit: cover; border: 1px solid var(--border); }
     .drop-hint { font-size: 0.88rem; color: var(--muted); }
     .drop-hint strong { color: var(--text); }
 
-    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-    .chip {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.78rem;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      cursor: pointer; user-select: none; transition: all 0.15s ease;
+    /* Sample test gallery for Judges & Users */
+    .samples-wrap { margin-top: 16px; }
+    .samples-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    @media (max-width: 560px) { .samples-grid { grid-template-columns: minmax(0, 1fr); } }
+    .sample-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; overflow: hidden;
+      cursor: pointer; transition: border-color 0.2s ease, transform 0.15s ease; text-align: left;
     }
-    .chip.active {
-      background: var(--accent); color: var(--btn-text); border-color: var(--accent); font-weight: 600;
-    }
+    .sample-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .sample-card img { width: 100%; height: 96px; object-fit: cover; display: block; }
+    .sample-card figcaption { padding: 8px 10px; font-size: 0.78rem; }
+    .sample-card strong { display: block; color: var(--text); font-size: 0.8rem; margin-bottom: 2px; }
+    .sample-card span { color: var(--muted); font-size: 0.72rem; }
 
-    textarea {
-      width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
-      font-family: inherit; font-size: 0.9rem; resize: vertical; min-height: 70px; outline: none;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .chip { padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; user-select: none; }
+    .chip.active { background: var(--accent); color: var(--btn-text); border-color: var(--accent); font-weight: 600; }
+
+    textarea { width: 100%; margin-top: 12px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-family: inherit; font-size: 0.9rem; resize: vertical; min-height: 68px; outline: none; }
     textarea:focus { border-color: var(--border-strong); }
 
     .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
-    .btn {
-      background: var(--btn-bg); color: var(--btn-text);
-      border: none; border-radius: 999px; padding: 12px 22px;
-      font-weight: 700; font-size: 0.9rem; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      transition: opacity 0.15s ease, transform 0.12s ease;
-    }
+    .btn { background: var(--btn-bg); color: var(--btn-text); border: none; border-radius: 999px; padding: 12px 22px; font-weight: 700; font-size: 0.9rem; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .btn:hover { opacity: 0.92; }
-    .btn:active { transform: scale(0.98); }
     .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-    .btn-ghost {
-      background: transparent; color: var(--text); border: 1px solid var(--border);
-    }
+    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
 
-    .result-box {
-      margin-top: 14px; background: var(--code-bg); color: #dcfce7;
-      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
-      font-size: 0.87rem; white-space: pre-wrap; line-height: 1.65;
-      min-height: 180px; max-height: 440px; overflow-y: auto;
-    }
-    .status-line {
-      margin-top: 10px; font-size: 0.8rem; color: var(--muted);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
-    }
+    .result-box { margin-top: 14px; background: var(--code-bg); color: #dcfce7; border: 1px solid var(--border); border-radius: 14px; padding: 16px; font-size: 0.87rem; white-space: pre-wrap; line-height: 1.65; min-height: 220px; max-height: 460px; overflow-y: auto; }
+    .status-line { margin-top: 10px; font-size: 0.8rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
     .garden-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
-    .garden-item {
-      padding: 12px 14px; border-radius: 14px;
-      background: var(--surface-2); border: 1px solid var(--border);
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    }
+    .garden-item { padding: 12px 14px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
     .garden-item strong { display: block; font-size: 0.9rem; }
     .garden-item span { font-size: 0.78rem; color: var(--muted); }
 
-    .bento-3 {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 34px;
-    }
+    .bento-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0 34px; }
     @media (max-width: 780px) { .bento-3 { grid-template-columns: minmax(0, 1fr); } }
-    .bento-card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 18px; padding: 20px;
-    }
+    .bento-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 20px; }
     .bento-num { font-family: "Space Grotesk", sans-serif; font-size: 0.74rem; color: var(--accent); letter-spacing: 0.12em; margin-bottom: 8px; }
     .bento-card h3 { font-family: "Space Grotesk", sans-serif; font-size: 1.05rem; margin-bottom: 6px; }
     .bento-card p { font-size: 0.86rem; color: var(--muted); }
 
-    footer {
-      margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border);
-      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-      font-size: 0.82rem; color: var(--muted);
-    }
+    .faq-list { display: grid; gap: 10px; margin-top: 14px; }
+    details.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; }
+    details.faq-item summary { cursor: pointer; font-weight: 600; font-size: 0.92rem; }
+    details.faq-item p { margin-top: 8px; font-size: 0.85rem; color: var(--muted); }
+
+    footer { margin-top: 40px; padding-top: 22px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.82rem; color: var(--muted); }
     footer a { color: var(--text); text-decoration: none; opacity: 0.85; }
     footer a:hover { opacity: 1; text-decoration: underline; }
   </style>
@@ -227,6 +264,7 @@
         <a href="#diagnose">Diagnose</a>
         <a href="#garden">My Garden</a>
         <a href="#how">How It Works</a>
+        <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
         <div class="pill">Scans left: <strong id="quotaVal">10</strong></div>
@@ -237,21 +275,50 @@
     <section class="hero">
       <div class="eyebrow"><span class="dot"></span> CrackleHacks 2026 • Plant Health AI</div>
       <h1>DIAGNOSE FAST<br /><span class="outline">GROW HEALTHIER</span></h1>
-      <p>Upload a leaf photo or tap symptoms to identify plant diseases, get organic home remedies, and track watering schedules—with zero login required.</p>
+      <p>Upload a leaf photo or click one of the 3 sample leaves below to diagnose plant diseases, get organic home remedies, and track watering schedules—no login required.</p>
     </section>
 
     <section id="diagnose" class="grid-main">
       <div class="card">
         <h2>Leaf Scanner &amp; Symptom Check</h2>
-        <p class="muted">Upload a clear photo of the leaf (JPEG, PNG, WEBP) or select visible symptoms below.</p>
+        <p class="muted">Upload a clear photo (JPEG, PNG, WEBP) or tap a sample test image below to try it instantly.</p>
 
         <div class="dropzone" id="dropzone">
-          <img id="previewImg" alt="Leaf preview" />
+          <img id="previewImg" alt="Uploaded plant leaf preview" />
           <div id="dropText" class="drop-hint">
             <strong>Click to upload</strong> or drag &amp; drop a leaf photo<br />
             <span>Supports camera capture on mobile</span>
           </div>
           <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp" hidden />
+        </div>
+
+        <div class="samples-wrap">
+          <div class="muted">Try a sample image (for judges &amp; quick testing):</div>
+          <div class="samples-grid">
+            <figure class="sample-card" data-src="/test/tomato-blight.jpg" data-label="Tomato Early Blight" data-note="Outdoor tomato leaf with yellowing and dark spots">
+              <img src="/test/tomato-blight.jpg" alt="Close-up tomato leaf showing mottled yellowing and dark spots from early blight" width="320" height="180" loading="eager" />
+              <figcaption>
+                <strong>Tomato Blight</strong>
+                <span>Click to scan</span>
+              </figcaption>
+            </figure>
+
+            <figure class="sample-card" data-src="/test/rose-mildew.jpg" data-label="Rose Powdery Mildew" data-note="Leaf showing white powdery fungal coating">
+              <img src="/test/rose-mildew.jpg" alt="Rose plant leaf affected by white powdery mildew fungus" width="320" height="180" loading="lazy" />
+              <figcaption>
+                <strong>Powdery Mildew</strong>
+                <span>Click to scan</span>
+              </figcaption>
+            </figure>
+
+            <figure class="sample-card" data-src="/test/money-plant-yellow.jpg" data-label="Yellowing Foliage" data-note="Indoor plant leaf turning yellow from possible overwatering or chlorosis">
+              <img src="/test/money-plant-yellow.jpg" alt="Indoor foliage leaf displaying yellowing chlorosis and mild stress" width="320" height="180" loading="lazy" />
+              <figcaption>
+                <strong>Yellowing Leaf</strong>
+                <span>Click to scan</span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
         <div class="muted" style="margin-top:14px;">Quick symptoms (optional):</div>
@@ -275,7 +342,7 @@
       <div class="card">
         <h2>Diagnosis &amp; Care Plan</h2>
         <p class="muted">Structured botanical report with organic remedies and care schedule.</p>
-        <div class="result-box" id="resultBox">Upload a leaf photo or select symptoms, then click "Analyze Plant" to see your diagnosis here.</div>
+        <div class="result-box" id="resultBox">Upload a leaf photo or click one of the 3 sample images to see a live structured plant diagnosis here.</div>
         <div class="status-line">
           <span id="statusText">Ready</span>
           <span id="latencyText"></span>
@@ -303,13 +370,13 @@
       <div class="bento-3">
         <div class="bento-card">
           <div class="bento-num">01 / CAPTURE</div>
-          <h3>Photo or Symptoms</h3>
-          <p>Snap a leaf directly from your phone camera or tap quick symptoms when offline or without a photo.</p>
+          <h3>Photo, Sample or Symptoms</h3>
+          <p>Snap a leaf from your phone, pick one of the 3 built-in test leaves, or tap visible symptoms manually.</p>
         </div>
         <div class="bento-card">
           <div class="bento-num">02 / DIAGNOSE</div>
-          <h3>Server-Side Vision Proxy</h3>
-          <p>Validates image format and size, enforces rate limits, and returns a structured plant health report securely.</p>
+          <h3>2-Stage Vision + Pathology</h3>
+          <p>A server-side vision proxy identifies visual symptoms, then our pathology engine generates a structured care plan.</p>
         </div>
         <div class="bento-card">
           <div class="bento-num">03 / TRACK</div>
@@ -319,10 +386,27 @@
       </div>
     </section>
 
+    <section id="faq" style="margin-bottom:28px;">
+      <h2 style="font-family:'Syne','Space Grotesk',sans-serif;font-size:clamp(1.3rem,2.6vw,1.8rem);margin-bottom:6px;">Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>How does FloraCare AI diagnose plant diseases?</summary>
+          <p>It combines a secure server-side vision proxy to detect plant type and visible leaf damage with a botanical pathology engine that outputs severity, organic remedies, and watering advice.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Can I test FloraCare AI without uploading my own photo?</summary>
+          <p>Yes—click any of the 3 sample leaf cards (Tomato Blight, Powdery Mildew, or Yellowing Leaf) to load the image and run a live scan immediately.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Who built FloraCare AI?</summary>
+          <p>Built by Chirag Rathi as a lightweight, zero-login plant health web app for CrackleHacks 2026.</p>
+        </details>
+      </div>
+    </section>
+
     <footer>
-      <div>&copy; 2026 <strong>FloraCare AI</strong> — Built for CrackleHacks.</div>
+      <div>&copy; 2026 <strong>FloraCare AI</strong> — Built for CrackleHacks by <a href="https://chiragrathi.is-a.dev" target="_blank" rel="noopener">Chirag Rathi</a>.</div>
       <div style="display:flex;gap:16px;flex-wrap:wrap;">
-        <a href="https://chiragrathi.is-a.dev" target="_blank" rel="noopener">Chirag Rathi</a>
         <a href="https://github.com/reactionboy415-collab" target="_blank" rel="noopener">GitHub</a>
         <a href="mailto:developer9301@gmail.com">Contact</a>
       </div>
@@ -394,30 +478,9 @@
       loadFile(e.dataTransfer.files[0]);
     };
 
-    clearBtn.onclick = () => {
-      currentImage = null;
-      fileInput.value = "";
-      previewImg.style.display = "none";
-      previewImg.src = "";
-      dropText.innerHTML = "<strong>Click to upload</strong> or drag &amp; drop a leaf photo<br /><span>Supports camera capture on mobile</span>";
-      selectedSymptoms.clear();
-      document.querySelectorAll("#symptomChips .chip").forEach((c) => c.classList.remove("active"));
-      noteInput.value = "";
-      statusText.textContent = "Cleared";
-      latencyText.textContent = "";
-    };
-
-    async function fetchQuota() {
-      try {
-        const r = await fetch("/api/diagnose");
-        const d = await r.json();
-        if (d.ok) quotaVal.textContent = d.remaining;
-      } catch {}
-    }
-
-    scanBtn.onclick = async () => {
+    async function runDiagnosis() {
       if (!currentImage && selectedSymptoms.size === 0 && !noteInput.value.trim()) {
-        statusText.textContent = "Please upload a leaf photo or select at least one symptom.";
+        statusText.textContent = "Please upload a leaf photo, pick a sample image, or select a symptom.";
         return;
       }
       scanBtn.disabled = true;
@@ -438,9 +501,7 @@
           })
         });
         const data = await res.json();
-        if (!res.ok || !data.ok) {
-          throw new Error(data.error || "Diagnosis failed.");
-        }
+        if (!res.ok || !data.ok) throw new Error(data.error || "Diagnosis failed.");
         lastReport = data.report;
         resultBox.textContent = data.report;
         statusText.textContent = `Done (${data.mode})`;
@@ -454,7 +515,56 @@
         scanBtn.disabled = false;
         scanBtn.textContent = "Analyze Plant →";
       }
+    }
+
+    scanBtn.onclick = runDiagnosis;
+
+    document.querySelectorAll(".sample-card").forEach((card) => {
+      card.onclick = async () => {
+        const src = card.dataset.src;
+        const label = card.dataset.label;
+        const note = card.dataset.note || "";
+        statusText.textContent = `Loading sample: ${label}...`;
+        try {
+          const resp = await fetch(src);
+          if (!resp.ok) throw new Error("Sample image not found in /public/test/");
+          const blob = await resp.blob();
+          const reader = new FileReader();
+          reader.onload = () => {
+            currentImage = reader.result;
+            previewImg.src = currentImage;
+            previewImg.style.display = "block";
+            dropText.innerHTML = `<strong>Sample: ${label}</strong> • Click to upload your own`;
+            noteInput.value = note;
+            runDiagnosis();
+          };
+          reader.readAsDataURL(blob);
+        } catch (e) {
+          statusText.textContent = e.message;
+        }
+      };
+    });
+
+    clearBtn.onclick = () => {
+      currentImage = null;
+      fileInput.value = "";
+      previewImg.style.display = "none";
+      previewImg.src = "";
+      dropText.innerHTML = "<strong>Click to upload</strong> or drag &amp; drop a leaf photo<br /><span>Supports camera capture on mobile</span>";
+      selectedSymptoms.clear();
+      document.querySelectorAll("#symptomChips .chip").forEach((c) => c.classList.remove("active"));
+      noteInput.value = "";
+      statusText.textContent = "Cleared";
+      latencyText.textContent = "";
     };
+
+    async function fetchQuota() {
+      try {
+        const r = await fetch("/api/diagnose");
+        const d = await r.json();
+        if (d.ok) quotaVal.textContent = d.remaining;
+      } catch {}
+    }
 
     copyBtn.onclick = async () => {
       if (!lastReport) return;
