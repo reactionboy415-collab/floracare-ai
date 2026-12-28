@@ -1,0 +1,25 @@
+# FloraCare AI
+
+> A free, zero-login AI plant health and disease diagnostic web application built for CrackleHacks 2026.
+
+## Overview
+FloraCare AI analyzes uploaded leaf photos or user-selected symptoms to diagnose common plant diseases (such as tomato early blight, powdery mildew, pest damage, and yellowing chlorosis), assess severity, and provide organic, chemical-free home remedies along with watering and sunlight schedules.
+
+## Key Features
+- **2-Stage Diagnostic Pipeline:** Combines a server-side vision proxy with a deterministic botanical pathology engine.
+- **3 One-Click Sample Test Leaves:** Instant testing with Tomato Blight, Rose Powdery Mildew, and Yellowing Foliage samples.
+- **Organic Remedies First:** Focuses on eco-friendly treatments like neem oil spray, pruning, baking soda washes, and root-zone watering.
+- **My Garden Tracker:** Local browser-based checkup history (`localStorage`) with zero account required.
+- **Production Hardening:** Concurrency semaphore queue, in-flight request deduplication, short-term result caching, signed `HttpOnly` quota cookies, IP burst limiting, and round-robin load balancing.
+
+## URLs
+- Live App: https://floracare-ai-alpha.vercel.app/
+- Sample Image (Tomato Blight): https://floracare-ai-alpha.vercel.app/test/tomato-blight.jpg
+- Sample Image (Powdery Mildew): https://floracare-ai-alpha.vercel.app/test/rose-mildew.jpg
+- Sample Image (Yellowing Leaf): https://floracare-ai-alpha.vercel.app/test/money-plant-yellow.jpg
+
+## Creator
+- Name: Chirag Rathi
+- Portfolio: https://chiragrathi.is-a.dev
+- GitHub: https://github.com/reactionboy415-collab
+- Email: developer9301@gmail.com
